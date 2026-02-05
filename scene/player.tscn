@@ -1,0 +1,212 @@
+[gd_scene load_steps=27 format=3 uid="uid://dq3truwrmqo0v"]
+
+[ext_resource type="Script" uid="uid://c1swlvxnbg4rn" path="res://scripts/player.gd" id="1_hjaqi"]
+[ext_resource type="PackedScene" uid="uid://b11jsko4scm70" path="res://scene/ual_1_standard.tscn" id="2_hjaqi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4qnqm"]
+radius = 0.2788086
+height = 1.8120117
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hjaqi"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hjaqi"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fvtld"]
+animation = &"Jump_Start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ct4mp"]
+animation = &"Sprint"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s4jxa"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oh5ij"]
+animation = &"Sword_Attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dk1vr"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "is_attacking()"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fvtld"]
+states/Start/position = Vector2(251, 133)
+states/Sword_Attack/node = SubResource("AnimationNodeAnimation_oh5ij")
+states/Sword_Attack/position = Vector2(434, 120)
+transitions = ["Start", "Sword_Attack", SubResource("AnimationNodeStateMachineTransition_dk1vr")]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fvtld"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oh5ij"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.length()>0.2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hjaqi"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.length()<=0.2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ct4mp"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.length()>1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s4jxa"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.length()<1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ihjo1"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "is_attacking()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_34jf3"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "is_attacking()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u7b46"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "is_attacking()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hp4bs"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "not is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g2vtq"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2fvbb"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "not is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ml7e8"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j4wxg"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "not is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bup7g"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hjaqi"]
+states/End/position = Vector2(843, 117)
+states/Idle/node = SubResource("AnimationNodeAnimation_hjaqi")
+states/Idle/position = Vector2(420, 117)
+states/Jump_Start/node = SubResource("AnimationNodeAnimation_fvtld")
+states/Jump_Start/position = Vector2(567, 230.32922)
+states/Sprint/node = SubResource("AnimationNodeAnimation_ct4mp")
+states/Sprint/position = Vector2(710, 117)
+states/Start/position = Vector2(290, 117)
+states/Walk/node = SubResource("AnimationNodeAnimation_s4jxa")
+states/Walk/position = Vector2(567, 117)
+states/attack/node = SubResource("AnimationNodeStateMachine_fvtld")
+states/attack/position = Vector2(567, 13)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_fvtld"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_oh5ij"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_hjaqi"), "Walk", "Sprint", SubResource("AnimationNodeStateMachineTransition_ct4mp"), "Sprint", "Walk", SubResource("AnimationNodeStateMachineTransition_s4jxa"), "Idle", "attack", SubResource("AnimationNodeStateMachineTransition_ihjo1"), "Walk", "attack", SubResource("AnimationNodeStateMachineTransition_34jf3"), "Sprint", "attack", SubResource("AnimationNodeStateMachineTransition_u7b46"), "Idle", "Jump_Start", SubResource("AnimationNodeStateMachineTransition_hp4bs"), "Jump_Start", "Idle", SubResource("AnimationNodeStateMachineTransition_g2vtq"), "Walk", "Jump_Start", SubResource("AnimationNodeStateMachineTransition_2fvbb"), "Jump_Start", "Walk", SubResource("AnimationNodeStateMachineTransition_ml7e8"), "Sprint", "Jump_Start", SubResource("AnimationNodeStateMachineTransition_j4wxg"), "Jump_Start", "Sprint", SubResource("AnimationNodeStateMachineTransition_bup7g")]
+graph_offset = Vector2(-41, -45.670773)
+
+[node name="player" type="CharacterBody3D"]
+script = ExtResource("1_hjaqi")
+walk_speed = 3.0
+sprint_speed = 5.0
+
+[node name="PlayerSkin" parent="." instance=ExtResource("2_hjaqi")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012412667, -1.013787, -0.015391827)
+
+[node name="GeneralSkeleton" parent="PlayerSkin/Armature" index="0"]
+bones/1/position = Vector3(0, 0.9167, -0.05010003)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/6/rotation = Quaternion(0, 0, 0, 1)
+bones/7/rotation = Quaternion(0.5, 0.5, 0.5, -0.5)
+bones/8/rotation = Quaternion(0, 1, 0, 0)
+bones/9/rotation = Quaternion(0, -0.70710677, 0, 0.70710677)
+bones/10/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
+bones/11/rotation = Quaternion(0, 0, 0, 1)
+bones/12/rotation = Quaternion(0, 0, 0, 1)
+bones/13/rotation = Quaternion(0, 0, 0, 1)
+bones/15/rotation = Quaternion(0, 0, 0, 1)
+bones/16/rotation = Quaternion(0, 0, 0, 1)
+bones/17/rotation = Quaternion(0, 0, 0, 1)
+bones/19/rotation = Quaternion(0, 0, 0, 1)
+bones/20/rotation = Quaternion(0, 0, 0, 1)
+bones/23/rotation = Quaternion(0, 0, 0, 1)
+bones/24/rotation = Quaternion(0, 0, 0, 1)
+bones/25/rotation = Quaternion(0, 0, 0, 1)
+bones/27/rotation = Quaternion(-0.21418673, 0.67388725, 0.21418673, 0.67388725)
+bones/28/rotation = Quaternion(-1.4901163e-08, 0, 0, 1)
+bones/29/rotation = Quaternion(0, 0, 0, 1)
+bones/30/scale = Vector3(1.0003883, 1.0004874, 1.0003407)
+bones/31/rotation = Quaternion(0.5, -0.5, -0.5, -0.5)
+bones/32/rotation = Quaternion(0, 1, 0, 0)
+bones/33/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
+bones/34/rotation = Quaternion(0, -0.70710677, 0, 0.70710677)
+bones/35/rotation = Quaternion(0, 0, 0, 1)
+bones/36/rotation = Quaternion(0, 0, 0, 1)
+bones/37/rotation = Quaternion(0, 0, 0, 1)
+bones/38/rotation = Quaternion(3.445894e-08, 1, 1.3150528e-08, -8.7456776e-08)
+bones/39/rotation = Quaternion(0, 0, 0, 1)
+bones/40/rotation = Quaternion(0, 0, 0, 1)
+bones/41/rotation = Quaternion(0, 0, 0, 1)
+bones/43/rotation = Quaternion(0, 0, 0, 1)
+bones/44/rotation = Quaternion(0, 0, 0, 1)
+bones/45/rotation = Quaternion(0, 0, 0, 1)
+bones/46/rotation = Quaternion(-0.03375005, 0.9994303, 2.0461025e-08, -8.709147e-08)
+bones/47/rotation = Quaternion(0, 0, 0, 1)
+bones/48/rotation = Quaternion(0, 0, 0, 1)
+bones/49/rotation = Quaternion(0, 0, 0, 1)
+bones/50/rotation = Quaternion(-0.018857807, 0.9998222, 1.4018108e-08, -2.0655627e-07)
+bones/51/rotation = Quaternion(-0.21418673, -0.67388725, -0.21418673, 0.67388725)
+bones/52/rotation = Quaternion(-1.4901163e-08, 0, 0, 1)
+bones/53/rotation = Quaternion(0, 0, 0, 1)
+bones/54/scale = Vector3(1.0003881, 1.0004876, 1.0003407)
+bones/55/rotation = Quaternion(0, 0, 1, 0)
+bones/56/rotation = Quaternion(0, 1, 0, 0)
+bones/57/rotation = Quaternion(0, 0.70710677, -0.70710677, 0)
+bones/58/rotation = Quaternion(0, 1, 0, 0)
+bones/60/rotation = Quaternion(0, 0, 1, 0)
+bones/61/rotation = Quaternion(0, 1, 0, 0)
+bones/62/rotation = Quaternion(0, 0.70710677, -0.70710677, 0)
+bones/63/rotation = Quaternion(0, 1, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09399414, 0)
+shape = SubResource("CapsuleShape3D_4qnqm")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.98709714, -0.1601224, 0, 0.1601224, 0.98709714, 0, 0.7014438, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+shape = SubResource("SphereShape3D_hjaqi")
+spring_length = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("%PlayerSkin")
+tree_root = SubResource("AnimationNodeStateMachine_hjaqi")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../PlayerSkin/AnimationPlayer")
+
+[editable path="PlayerSkin"]
